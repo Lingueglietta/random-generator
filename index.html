@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Answer Generator</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center;
+      background: linear-gradient(135deg, #4facfe, #00f2fe); font-family: "Segoe UI", sans-serif; }
+    .container { background: white; padding: 40px 30px; border-radius: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      width: 90%; max-width: 380px; text-align: center; animation: fadeIn 0.8s ease; }
+    img.logo { width: 90px; margin-bottom: 15px; }
+    button { background: #007bff; color: white; border:none; padding:17px 26px; font-size:18px; border-radius:15px;
+      cursor:pointer; transition:transform .15s, background .25s; width:100%; }
+    button:hover { background:#005fcc; transform:scale(1.05); }
+    #answer { margin-top:30px; font-size:30px; font-weight:bold; opacity:0; transition:opacity .5s ease; }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="logo.png" class="logo" alt="Logo">
+    <h1>Random Answer Generator</h1>
+    <p>Click the button to receive your answer.</p>
+    <button onclick="generate()">Generate Random</button>
+    <div id="answer"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const sound = new Audio("ping.mp3");
+    function generate() {
+      const answers=["Yes 👍","No ❌","Maybe 🤔","Definitely! 🚀","Probably not 😕","Absolutely! 💯","It depends 😉"];
+      const random=Math.floor(Math.random()*answers.length);
+      const el=document.getElementById("answer");
+      el.style.opacity=0;
+      setTimeout(()=>{ el.textContent=answers[random]; el.style.opacity=1;
+        sound.currentTime=0; sound.play();
+        confetti({particleCount:120, spread:70, origin:{y:0.6}});
+      },120);
+    }
+    if("serviceWorker" in navigator){ navigator.serviceWorker.register("service-worker.js"); }
+  </script>
+</body>
+</html>
